@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NeuroAtlas · 公开研究台</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="bar wrap">
+    <a class="brand" href="/" aria-label="NeuroAtlas 首页">
+      <img src="/icon.svg" width="36" height="36" alt=""> NeuroAtlas
+    </a>
+    <span class="edition">公开研究台</span>
+    <nav><a href="#cohort">头部队列</a>
+      <a href="https://github.com/yizego1-star/NeuroAtlas" rel="noreferrer" target="_blank">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <div class="eyebrow">HUMAN DRG &nbsp; / &nbsp; <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245310" target="_blank" rel="noreferrer">GSE245310 ↗</a></div>
+      <h1>背根神经节细胞图谱</h1>
+      <p>选群后核对标记组合、参考投票与作者标注。</p>
+    </div>
+    <dl class="stats">
+      <div><dt>分析核数</dt><dd id="query">—</dd></div>
+      <div><dt>参考核数</dt><dd id="reference">—</dd></div>
+      <div><dt>Leiden 群</dt><dd id="total">—</dd></div>
+    </dl>
+  </section>
+  <div id="error" role="alert" hidden></div>
+  <div class="grid">
+    <section class="panel map">
+      <div class="tools">
+        <h2>UMAP</h2>
+        <label for="color">着色</label><select id="color" aria-label="地图着色"><option value="">Leiden 分群</option></select>
+        <select id="group" aria-label="查看细胞群"></select>
+      </div>
+      <div class="plot">
+        <canvas id="plot" aria-label="细胞群分布图，也可通过上方菜单选择群"></canvas>
+        <div id="tip" hidden></div>
+        <div id="axis" aria-hidden="true">UMAP 2<br><span>└── UMAP 1</span></div>
+        <div id="legend" hidden>0% <span></span> 100%</div>
+      </div>
+      <div class="caption"><span id="mode"></span><span>点击图中任意群查看证据</span></div>
+      <div class="focus">
+        <div class="between"><h3 id="title"></h3><a id="download" download>下载报告 ↓</a></div>
+        <div id="support"></div>
+        <div id="markers" aria-label="选中群的标记检出率"></div>
+      </div>
+    </section>
+    <section class="panel assistant">
+      <div class="between">
+        <h2>证据问答</h2><span class="status">本地工具</span>
+      </div>
+      <p id="hint"></p>
+      <form id="form">
+        <label for="prompt" class="sr">提问</label>
+        <textarea id="prompt" rows="2" maxlength="400" required placeholder="这个群有哪些反例？"></textarea>
+        <div class="between">
+          <span id="scope"></span><button type="submit">提问 <span>↗</span></button>
+        </div>
+      </form>
+      <div class="chips" id="suggestions"></div>
+      <article id="answer" aria-live="polite">
+        <h3 id="answerTitle"></h3>
+        <div id="summary"></div>
+        <div id="sources"></div>
+      </article>
+    </section>
+  </div>
+  <section class="panel cohort" id="cohort">
+    <div class="between">
+      <h2>头部相关样本</h2><a target="_blank" rel="noreferrer" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157329">GSE157329 ↗</a>
+    </div>
+    <p>Xu 等的公开注释。TG 为三叉神经节，DRG 为背根神经节。点样本名查看计数依据。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>胚胎</th><th>阶段</th><th>样本</th><th>部位</th><th>全部细胞</th><th>TG</th><th>DRG</th><th>感觉类</th></tr></thead>
+        <tbody id="samples"></tbody>
+        <tfoot id="totals"></tfoot>
+      </table>
+    </div>
+  </section>
+  <footer>分群与路径用于提出复核问题。表达相似性无法单独确认解剖来源、谱系或发育去向。</footer>
+</main>
+</body>
+</html>

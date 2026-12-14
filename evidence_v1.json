@@ -1,0 +1,112 @@
+{
+  "sources": [
+    {
+      "id": "smith-placode",
+      "type": "原位杂交与形态观察",
+      "context": "鸡胚 · HH16–20 · 鳃上基板",
+      "title": "部分神经发生信号在上皮内已经出现",
+      "citation": "Smith 等 · Journal of Anatomy 2015 · 图 3–4 与摘要",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26076761/",
+      "summary": "在岩神经节对应的切片上，Delta1、Ngn1、NeuroD 等信号从基板上皮顶侧即可见。神经母细胞从基底侧脱离，在迁移途中进一步分化。",
+      "limit": "切片上的表达区域重叠不能证明同一细胞共表达。鸡胚鳃上基板的分期与人胚耳基板需分别定位。",
+      "genes": ["DLL1", "NEUROG1", "NEUROD1", "ISL1", "PHOX2A", "PHOX2B"],
+      "terms": ["鳃上基板", "脱离", "上皮", "神经发生", "中间状态", "迁移", "过渡", "空间"]
+    },
+    {
+      "id": "gratton-hes6",
+      "type": "原代培养与转录实验",
+      "context": "小鼠胚胎 · E13.5 · 端脑背侧神经前体",
+      "title": "Hes6 在皮层前体培养中可促进神经发生",
+      "citation": "Gratton 等 · Molecular and Cellular Biology 2003 · 23, 6922–6935",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC193938/",
+      "summary": "小鼠胚胎皮层前体的培养实验显示，外源 Hes6 可促进神经发生，并减弱 Hes1 介导的转录抑制。",
+      "limit": "该模型检验的是皮层前体。人胚基板细胞中检出 HES6 尚不足以判断通路活性、发育来源或分化终点。",
+      "genes": ["HES6", "HES1"],
+      "terms": ["神经发生", "皮层前体", "转录抑制", "调控"]
+    },
+    {
+      "id": "qian-hes6",
+      "type": "表达定位与遗传实验",
+      "context": "小鼠内耳 · 耳蜗与前庭",
+      "title": "内耳毛细胞谱系也表达 Hes6",
+      "citation": "Qian 等 · Developmental Dynamics 2006 · 235, 1689–1700",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16534784/",
+      "summary": "小鼠耳蜗中，Hes6 从推定的毛细胞前体延续到分化后的毛细胞。体外向耳蜗引入 Hes6 单独不足以促进感觉或神经元分化。",
+      "limit": "HES6 阳性仍需区分神经发生与其他感觉上皮状态。这项小鼠研究也无法直接给人胚候选细胞指定毛细胞身份。",
+      "genes": ["HES6", "ATOH1"],
+      "terms": ["内耳", "毛细胞", "感觉上皮", "耳蜗", "前庭", "特异性"]
+    },
+    {
+      "id": "jun-megf11",
+      "type": "细胞类型特异性干预",
+      "context": "发育期小鼠 · 小脑颗粒细胞",
+      "title": "在小脑颗粒细胞中降低 MEGF11 会影响浦肯野细胞定位",
+      "citation": "Jun 等 · Cell Reports 2023 · 42, 113137",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37708022/",
+      "summary": "降低发育期小鼠小脑颗粒细胞中的 MEGF11 后，研究者观察到浦肯野细胞胞体异位和运动功能受损。",
+      "limit": "干预和观察涉及两类小脑细胞。不能据此认定 MEGF11 在人胚颅感觉基板中调控自身迁移或决定神经元命运。",
+      "genes": ["MEGF11"],
+      "terms": ["细胞定位", "小脑", "颗粒细胞", "功能", "机制", "迁移"]
+    },
+    {
+      "id": "weinreb-snapshots",
+      "type": "理论分析与模拟",
+      "context": "单细胞快照 · 动力学推断",
+      "title": "同样的细胞状态分布可以由多种发育过程产生",
+      "citation": "Weinreb 等 · PNAS 2018 · 115, E2467–E2476",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5878004/",
+      "summary": "仅有横断面细胞状态分布时，分化方向和动力学通常没有唯一解。推断需要额外假设或独立测量约束。",
+      "limit": "该结论说明推断的边界，无法单独否定某条具体的候选路径。图上位置、路径经过与真实谱系需要分别验证。",
+      "genes": [],
+      "terms": ["轨迹", "拟时序", "伪时序", "中间态", "谱系", "方向", "最短路径", "起点", "终点", "随机游走"]
+    },
+    {
+      "id": "wolock-doublets",
+      "type": "方法与评测",
+      "context": "单细胞 RNA 测序 · 双细胞检测",
+      "title": "人工混合检验取决于能否模拟真实的亲本组合",
+      "citation": "Wolock 等 · Cell Systems 2019 · Scrublet，图 3 及局限讨论",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6625319/",
+      "summary": "Scrublet 利用模拟双细胞与观察值的邻近关系识别混合捕获。混合后的表达若接近单细胞状态，计算方法可能漏检。",
+      "limit": "该研究提供判读原则。模拟频数无法换算成某枚细胞的双细胞概率。",
+      "genes": [],
+      "terms": ["双细胞", "混合捕获", "双胞", "doublet", "scrublet", "混合模拟"]
+    },
+    {
+      "id": "young-soupx",
+      "type": "方法与评测",
+      "context": "液滴单细胞测序 · 背景污染",
+      "title": "环境 RNA 可能造成跨谱系的表观共检出",
+      "citation": "Young 与 Behjati · GigaScience 2020 · SoupX，图 3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7763177/",
+      "summary": "液滴中可同时捕获游离转录本和完整细胞。估计文库背景并校正后，一些看似跨谱系的低水平表达会减少。",
+      "limit": "这项方法研究无法给出当前文库的污染比例。需要同批空液滴和适用的阴性对照，独立评估校正前后的差异。",
+      "genes": [],
+      "terms": ["环境RNA", "环境", "污染", "空液滴", "背景RNA", "soupx", "ambient"]
+    },
+    {
+      "id": "squair-replicates",
+      "type": "统计方法评测",
+      "context": "多数据集 · 单细胞差异表达",
+      "title": "样本间变异影响差异表达的可靠性",
+      "citation": "Squair 等 · Nature Communications 2021 · 12, 5692",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8479118/",
+      "summary": "跨数据集评测显示，忽略生物学重复间的变异会引入假阳性。按独立样本汇总的差异分析有助于控制这类误差。",
+      "limit": "同一文库内的细胞置换或重抽样只反映内部波动。增加细胞数无法补足独立供体重复。",
+      "genes": [],
+      "terms": ["差异表达", "伪重复", "独立供体", "显著性", "伪批量", "置换", "批次", "pseudobulk"]
+    },
+    {
+      "id": "sharma-diversity",
+      "type": "发育图谱与遗传实验",
+      "context": "小鼠 · 发育中体感神经元",
+      "title": "早期转录因子的表达范围会随亚型分化收窄",
+      "citation": "Sharma 等 · Nature 2020 · 577, 392–398",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31915380/",
+      "summary": "在发育期小鼠体感神经元中，早期广泛表达的多种转录因子随后逐渐局限于部分亚型。突变体分析提示这些因子参与亚型表达程序的调节。",
+      "limit": "早期组合需要按阶段复核。小鼠的表达顺序和功能定义不能直接移植到人胚头部样本。",
+      "genes": [],
+      "terms": ["体感神经元", "分支", "背根神经节", "DRG", "亚型分化", "发育阶段", "感觉亚型"]
+    }
+  ]
+}

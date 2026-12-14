@@ -1,0 +1,198 @@
+{
+  "groups": [
+    {
+      "id": "neuron",
+      "name": "神经元",
+      "genes": ["STMN2", "DCX", "ELAVL3", "TUBB3", "SNAP25"],
+      "note": "多个基因共检出支持神经元身份。胚胎中枢神经元也可表达这组基因。"
+    },
+    {
+      "id": "sensory",
+      "name": "感觉候选",
+      "genes": ["POU4F1", "ISL1", "PRPH"],
+      "note": "结合神经元标记和空间位置读这组基因。ISL1 也见于运动神经元等群体。"
+    },
+    {
+      "id": "neurogenic",
+      "name": "神经发生",
+      "genes": ["NEUROG1", "NEUROG2", "NEUROD1"],
+      "note": "这组转录因子可提示早期神经发生。表达时窗和解剖区域会影响解释。"
+    },
+    {
+      "id": "placode",
+      "name": "基板相关",
+      "genes": ["SIX1", "EYA1", "PAX8", "OC90", "GATA3"],
+      "note": "人胚 CS12 耳基板中有 PAX8、OC90、GATA3、EYA1 的空间观察。单细胞共检出仍需要结合解剖定位。"
+    },
+    {
+      "id": "crest",
+      "name": "神经嵴与胶质",
+      "genes": ["SOX10", "FOXD3", "PLP1", "MPZ"],
+      "note": "SOX10、PLP1、MPZ 可提示 Schwann 谱系。SOX10 也可出现在耳基板参考图谱中。"
+    },
+    {
+      "id": "motor",
+      "name": "中枢与运动神经",
+      "genes": ["MNX1", "LHX3", "OLIG2", "SOX2", "PAX6"],
+      "note": "MNX1 或 LHX3 的共表达值得核对运动神经轴。OLIG2、SOX2、PAX6 分别提供不同的神经管前体线索。"
+    }
+  ],
+  "sources": [
+    {
+      "id": "faure-branches",
+      "type": "单细胞与组织染色",
+      "context": "小鼠胚胎 · E12.5 · 背根神经节",
+      "title": "三类感觉分支的组合标记",
+      "citation": "Faure 等 · Nature Communications 2020 · 图 1g–j、图 5",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7442800/",
+      "summary": "小鼠早期 DRG 中，Ntrk3 与 Runx3 共表达提示本体感觉，Ntrk2 与 Ret 提示机械感觉，Ntrk1 与逐步诱导的 Runx1 提示伤害感受。分支前可并存不同转录程序。",
+      "limit": "用于提出候选组合。跨物种、跨阶段和跨神经节应用需单独验证，部分机械感觉细胞仅表达 Ntrk2。",
+      "genes": ["NTRK1", "RUNX1", "NTRK2", "RET", "NTRK3", "RUNX3", "SOX10", "SOX2", "ISL1", "TUBB3", "NEUROG1", "NEUROG2"],
+      "terms": ["机械感觉", "本体感觉", "伤害感受", "痛觉", "亚型", "发育", "轨迹", "小鼠", "drg"]
+    },
+    {
+      "id": "lu-drg",
+      "type": "公共单细胞",
+      "context": "人胚及胎儿 · GW7–21 · 背根神经节",
+      "title": "NTRK3 也见于人类伤害感受神经元",
+      "citation": "Lu 等 · Cell 2024 · 摘要与 GEO GSE245310",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39536745/",
+      "data_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245310",
+      "data_label": "GSE245310",
+      "summary": "人类发育 DRG 图谱报告 NTRK3 与 DCC 双阳性的伤害感受亚型。单独检出 NTRK3 不能区分本体感觉和伤害感受。",
+      "limit": "与 GSE245310 共享数据来源。阶段按原始 GW 标注，向 CS12 头部外推需另找同部位证据。",
+      "genes": ["NTRK3", "DCC"],
+      "terms": ["痛觉", "伤害感受", "本体感觉", "人胚", "背根", "分化", "drg", "gse245310"]
+    },
+    {
+      "id": "wang-neuron",
+      "type": "空间图谱",
+      "context": "人胚 · CS12",
+      "title": "神经管内也有 STMN2 与 DCX",
+      "citation": "Wang 等 · Nature Cell Biology · 图 5 与扩展数据图 6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13751297/",
+      "data_url": "https://embryo.multi-omic.com/",
+      "data_label": "空间图谱",
+      "summary": "同阶段人胚的神经管外套层神经元富集 STMN2 和 DCX，神经前体富集 SOX2、PAX6。",
+      "limit": "可作为同阶段的中枢替代解释。图谱来自一枚胚胎。",
+      "genes": ["STMN2", "DCX", "SOX2", "PAX6", "OLIG2"],
+      "terms": ["神经元", "中枢", "前体", "神经管", "空间", "cs12", "人胚"]
+    },
+    {
+      "id": "dincer",
+      "type": "实验文献",
+      "context": "人多能干细胞 · 体外分化",
+      "title": "基板样前体可形成感觉神经元样细胞",
+      "citation": "Dincer 等 · Cell Reports 2013 · 图 4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3887225/",
+      "summary": "体外诱导的 SIX1 阳性基板样前体可产生表达 ISL1 和 PRPH 的感觉神经元样细胞。",
+      "limit": "提供组合标记和体外发育线索。体内来源和成熟功能需要各自验证。",
+      "genes": ["SIX1", "ISL1", "PRPH"],
+      "terms": ["感觉", "神经元", "基板", "前体", "体外", "功能"]
+    },
+    {
+      "id": "wang-otic",
+      "type": "空间图谱",
+      "context": "人胚 · CS12 · 后脑外侧",
+      "title": "耳基板可用空间位置辅助复核",
+      "citation": "Wang 等 · Nature Cell Biology · 扩展数据图 6a、补充表 12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13751297/",
+      "data_url": "https://embryo.multi-omic.com/",
+      "data_label": "空间图谱",
+      "summary": "该图谱在后脑外侧观察到耳基板，并报告 OC90、PAX8、GATA3 和 EYA1 表达。",
+      "limit": "本条依赖同一枚人胚的空间参考，需结合目标样本的切片位置。",
+      "genes": ["OC90", "PAX8", "GATA3", "EYA1"],
+      "terms": ["耳基板", "基板", "空间", "位置", "cs12", "人胚", "后脑"]
+    },
+    {
+      "id": "wang-crest",
+      "type": "空间图谱",
+      "context": "人胚 · CS12 · 外周神经",
+      "title": "Schwann 细胞前体提供胶质对照",
+      "citation": "Wang 等 · Nature Cell Biology · 图 5 与扩展数据图 6a",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13751297/",
+      "data_url": "https://embryo.multi-omic.com/",
+      "data_label": "空间图谱",
+      "summary": "SOX10、PLP1 和 MPZ 在 Schwann 细胞前体中表达。图谱把这群前体定位于发育中的外周神经附近。",
+      "limit": "这些标记可提示胶质状态。目标细胞是否来自神经嵴仍需谱系证据。",
+      "genes": ["SOX10", "PLP1", "MPZ"],
+      "terms": ["神经嵴", "胶质", "schwann", "空间", "前体", "cs12", "人胚"]
+    },
+    {
+      "id": "drg",
+      "type": "公共单细胞",
+      "context": "人胚与胎儿 · 背根神经节",
+      "title": "脊神经感觉谱系可作参照",
+      "citation": "人类发育 DRG 图谱 · GEO GSE245310；基因集见 Laminin β4 研究的 Methods",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13615688/",
+      "data_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245310",
+      "data_label": "GSE245310",
+      "summary": "该公开数据的再分析将 POU4F1、ISL1、NEUROG1、NEUROG2、SIX1 和 EYA1 纳入感觉神经前体基因集。",
+      "limit": "此处引用文献基因集。DRG 与 CS12 头部的阶段和组织背景存在差异，不能据此判定胚胎头部细胞的来源。",
+      "genes": ["POU4F1", "ISL1", "NEUROG1", "NEUROG2", "SIX1", "EYA1", "ELAVL3"],
+      "terms": ["感觉", "神经元", "公共", "单细胞", "神经嵴", "前体", "drg", "背根", "基板"]
+    },
+    {
+      "id": "mouse-placodes",
+      "type": "单细胞与克隆图谱",
+      "context": "小鼠胚胎 · 颅感觉基板",
+      "title": "基板间的标记有重叠",
+      "citation": "Waern、Murtazina、Fatiejeva 等 · bioRxiv 2026 预印本 · 图 1e",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41959073/",
+      "data_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE318565",
+      "data_label": "GSE318565",
+      "summary": "小鼠图谱将 Neurog1 用于描述三叉基板，Pax2、Sox10 等用于描述耳基板，Pax8 也出现在鳃上基板。",
+      "limit": "跨物种的转录和克隆证据提供待检假设。人胚时间点、位置与谱系需单独核对。",
+      "genes": ["NEUROG1", "PAX2", "PAX8", "SOX10", "OC90"],
+      "terms": ["三叉", "耳基板", "鳃上", "基板", "轨迹", "克隆", "空间", "小鼠"]
+    },
+    {
+      "id": "epibranchial",
+      "type": "实验文献",
+      "context": "小鼠胚胎 · 鳃上基板",
+      "title": "神经发生状态可出现在基板分化途中",
+      "citation": "Zhang 等 · eLife 2017 · 图 3",
+      "url": "https://elifesciences.org/articles/30126",
+      "summary": "小鼠鳃上基板研究观察到 Eya1、Sox2 阳性前体，以及随后出现的 Neurog2 阳性神经发生细胞和 Isl1 阳性迁移神经元。",
+      "limit": "适合提出人胚中间状态的待检问题。当前细胞的方向和谱系仍待验证。",
+      "genes": ["EYA1", "SOX2", "NEUROG2", "ISL1"],
+      "terms": ["鳃上", "基板", "神经发生", "轨迹", "前体", "分化", "小鼠"]
+    },
+    {
+      "id": "motor",
+      "type": "实验文献",
+      "context": "人胚 · 脊髓",
+      "title": "ISL1 也见于人胚运动神经元",
+      "citation": "人轴向前体的 HOX 时序研究 · Development 2021 · 图 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8034877/",
+      "summary": "人胚脊髓组织中，研究用 ISL1 或 HB9（MNX1）标记腹侧运动神经元群。",
+      "limit": "脊髓数据支持核对标记特异性。精细解剖位置需单独核对。",
+      "genes": ["ISL1", "MNX1"],
+      "terms": ["运动神经", "运动", "中枢", "脊髓", "人胚", "特异性"]
+    }
+  ],
+  "paths": [
+    {
+      "id": "placode",
+      "name": "颅感觉基板",
+      "stages": [
+        ["前体", "基板样前体", ["SIX1", "EYA1"]],
+        ["中间状态", "早期神经发生", ["NEUROG1", "NEUROG2"]],
+        ["候选身份", "外周感觉神经元", ["ISL1", "PRPH"]]
+      ],
+      "question": "在颅基板及邻近神经节中，能否找到空间相邻、跨阶段出现的前体、神经发生细胞和感觉神经元？",
+      "sources": ["dincer", "mouse-placodes", "epibranchial"]
+    },
+    {
+      "id": "crest",
+      "name": "神经嵴",
+      "stages": [
+        ["前体", "神经嵴样状态", ["SOX10", "FOXD3"]],
+        ["中间状态", "感觉神经发生候选", ["NEUROG1", "NEUROG2"]],
+        ["候选身份", "外周感觉神经元", ["POU4F1", "ISL1"]]
+      ],
+      "question": "若出现 SOX10 阳性群，能否用 PLP1、MPZ 和组织位置区分 Schwann 细胞前体与神经发生群？",
+      "sources": ["wang-crest", "drg"]
+    }
+  ]
+}

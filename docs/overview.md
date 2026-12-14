@@ -4,7 +4,32 @@
 
 **Can a model recognize sensory neurons in an embryo it has never seen?** We are building a research assistant that helps developmental biologists review candidate cells, inspect conflicting evidence and trace claims back to data and papers.
 
-Our research prototype supports atlas exploration, gene expression comparisons and literature retrieval. This repository currently contains a reproducible public cohort audit and a proposed evaluation design. The full workbench and trained model weights are not included. The proposed benchmark has no model scores yet.
+## Run the public workbench
+
+The Chinese-language interface works offline on Python 3.9+ with no third-party packages or API key. It includes aggregated public data, a binned UMAP, group reports, local question routing and 19 literature cards.
+
+~~~bash
+git clone https://github.com/yizego1-star/NeuroAtlas.git
+cd NeuroAtlas
+python3 ask.py "L26 NTRK3 RUNX3"
+python3 server.py
+~~~
+
+Open [127.0.0.1:8770](http://127.0.0.1:8770). On the [Lu et al. human DRG data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245310), select L26 and compare raw co-detection (129 of 175 nuclei) with the stricter candidate rule (99 of 175). Inspect L1 for a disagreement with the original annotation. Cluster IDs belong to that run. The same-study reference split does not establish performance on unseen donors.
+
+![Public workbench with selectable groups and a cited evidence panel](workbench.png)
+
+For a full CPU rerun, stop the server and use Python 3.12. The first run downloads and verifies about 301 MiB of compressed public data. All outputs stay under `.local/`.
+
+~~~bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python agent.py public
+python server.py --run latest
+~~~
+
+See the [workbench guide](workbench.md) for data provenance, offline inputs, optional model calls and the read-only MCP server. No cross-embryo scores or trained weights are released yet.
 
 ## Reproduce the first cohort
 
@@ -15,7 +40,7 @@ python3 scripts/cohort.py --download
 python3 -m unittest discover -s tests -v
 ```
 
-The first command reads the public annotation file from [GSE157329](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157329), verifies its checksum and prints aggregate counts. For offline use, run `python3 scripts/cohort.py --input GSE157329_cell_annotate.txt.gz`. The second command uses synthetic examples and runs offline.
+The first command reads the public annotation file from [GSE157329](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157329), verifies its checksum and prints aggregate counts. For offline use, run `python3 scripts/cohort.py --input GSE157329_cell_annotate.txt.gz`. The tests run offline with synthetic inputs, public aggregates and local mock endpoints.
 
 ![Author labels by embryo for the six head-associated samples](cohort.svg)
 

@@ -1,0 +1,60 @@
+{
+  "accession": "GSE157329",
+  "sha256": "798ab9d7c84ab85b4095e1f088df74ef79bd23dadaca81914e7331bd13869654",
+  "samples": [
+    {
+      "embryo": "emb2",
+      "sample": "h0",
+      "region": "head",
+      "stage": "CS13-14",
+      "cells": 4407,
+      "TG": 46,
+      "DRG": 22
+    },
+    {
+      "embryo": "emb4",
+      "sample": "h22",
+      "region": "head",
+      "stage": "CS13-14",
+      "cells": 9927,
+      "TG": 30,
+      "DRG": 22
+    },
+    {
+      "embryo": "emb5",
+      "sample": "h5",
+      "region": "head",
+      "stage": "CS15-16",
+      "cells": 13677,
+      "TG": 102,
+      "DRG": 52
+    },
+    {
+      "embryo": "emb6",
+      "sample": "h9a",
+      "region": "head",
+      "stage": "CS15-16",
+      "cells": 3720,
+      "TG": 10,
+      "DRG": 15
+    },
+    {
+      "embryo": "emb6",
+      "sample": "h9b",
+      "region": "head",
+      "stage": "CS15-16",
+      "cells": 3718,
+      "TG": 10,
+      "DRG": 18
+    },
+    {
+      "embryo": "emb1",
+      "sample": "ht7",
+      "region": "head-upperTrunk",
+      "stage": "CS12",
+      "cells": 14610,
+      "TG": 41,
+      "DRG": 54
+    }
+  ]
+}

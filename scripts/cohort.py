@@ -7,9 +7,13 @@ import hashlib
 import io
 import sys
 import urllib.error
-import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
+
+if __package__:
+    from .geo import download
+else:
+    from geo import download
 
 URL = (
     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE157nnn/GSE157329/suppl/"
@@ -22,8 +26,9 @@ REQUIRED = {"embryo", "stage", "sample", "dissection_part", "developmental syste
 
 def load(source):
     if source is None:
-        with urllib.request.urlopen(URL, timeout=45) as response:
-            data = response.read(8 * 1024 * 1024)
+        buffer = io.BytesIO()
+        download(URL, buffer, 8 * 1024 * 1024)
+        data = buffer.getvalue()
     else:
         data = source.read_bytes()
     if hashlib.sha256(data).hexdigest() != SHA256:
