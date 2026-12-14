@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 382" width="1080" height="382" role="img" aria-labelledby="title desc">
+  <title id="title">GSE157329 · Sensory neuron annotations by embryo</title>
+  <desc id="desc">The six head-associated samples contain 422 sensory annotations from five embryos. Counts for trigeminal and dorsal root ganglia appear separately. These are author labels, not predictions.</desc>
+  <rect width="1080" height="382" rx="20" fill="#f2f7f6"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#153740">
+    <text x="34" y="47" font-weight="700" font-size="27">Sensory labels by embryo</text>
+    <g font-size="18">
+      <rect x="493" y="31" width="18" height="18" rx="4" fill="#057668"/>
+      <text x="522" y="46">TG · Trigeminal</text>
+      <rect x="710" y="31" width="18" height="18" rx="4" fill="#f2a64b"/>
+      <text x="739" y="46">DRG · Dorsal root ganglia</text>
+    </g>
+    <path d="M34 72 H1046 M34 320 H1046" stroke="#c0d4d2"/>
+    <g font-size="15" font-weight="bold" fill="#4c696f" letter-spacing="1">
+      <text x="34" y="102">EMBRYO</text>
+      <text x="147" y="102">STAGE</text>
+      <text x="300" y="102">AUTHOR ANNOTATIONS</text>
+      <g text-anchor="end"><text x="866" y="102">TG</text><text x="946" y="102">DRG</text><text x="1045" y="102">TOTAL</text></g>
+    </g>
+    <g font-size="21">
+      <text x="34" y="142" font-weight="bold">emb1</text>
+      <text x="147" y="142">CS12</text>
+      <rect x="300" y="125" width="123" height="20" fill="#057668"/>
+      <rect x="423" y="125" width="162" height="20" fill="#f2a64b"/>
+      <g text-anchor="end"><text x="866" y="142">41</text><text x="946" y="142">54</text><text x="1045" y="142" font-weight="bold">95</text></g>
+    </g>
+    <g font-size="21">
+      <text x="34" y="182" font-weight="bold">emb2</text>
+      <text x="147" y="182">CS13–14</text>
+      <rect x="300" y="165" width="138" height="20" fill="#057668"/>
+      <rect x="438" y="165" width="66" height="20" fill="#f2a64b"/>
+      <g text-anchor="end"><text x="866" y="182">46</text><text x="946" y="182">22</text><text x="1045" y="182" font-weight="bold">68</text></g>
+    </g>
+    <g font-size="21">
+      <text x="34" y="222" font-weight="bold">emb4</text>
+      <text x="147" y="222">CS13–14</text>
+      <rect x="300" y="205" width="90" height="20" fill="#057668"/>
+      <rect x="390" y="205" width="66" height="20" fill="#f2a64b"/>
+      <g text-anchor="end"><text x="866" y="222">30</text><text x="946" y="222">22</text><text x="1045" y="222" font-weight="bold">52</text></g>
+    </g>
+    <g font-size="21">
+      <text x="34" y="262" font-weight="bold">emb5</text>
+      <text x="147" y="262">CS15–16</text>
+      <rect x="300" y="245" width="306" height="20" fill="#057668"/>
+      <rect x="606" y="245" width="156" height="20" fill="#f2a64b"/>
+      <g text-anchor="end"><text x="866" y="262">102</text><text x="946" y="262">52</text><text x="1045" y="262" font-weight="bold">154</text></g>
+    </g>
+    <g font-size="21">
+      <text x="34" y="302" font-weight="bold">emb6</text>
+      <text x="147" y="302">CS15–16</text>
+      <rect x="300" y="285" width="60" height="20" fill="#057668"/>
+      <rect x="360" y="285" width="99" height="20" fill="#f2a64b"/>
+      <g text-anchor="end"><text x="866" y="302">20</text><text x="946" y="302">33</text><text x="1045" y="302" font-weight="bold">53</text></g>
+    </g>
+    <g font-size="21" font-weight="bold">
+      <text x="34" y="357">GSE157329</text>
+      <text x="300" y="357">50,059 cells · 6 samples · 5 embryos</text>
+      <g text-anchor="end"><text x="866" y="357">239</text><text x="946" y="357">183</text><text x="1045" y="357">422</text></g>
+    </g>
+  </g>
+</svg>
