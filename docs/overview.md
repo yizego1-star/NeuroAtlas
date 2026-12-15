@@ -6,7 +6,7 @@
 
 ## Run the public workbench
 
-The Chinese-language interface works offline on Python 3.9+ with no third-party packages or API key. It includes aggregated public data, a binned UMAP, group reports, local question routing and 19 literature cards.
+The Chinese-language interface works offline on Python 3.9+ with no third-party packages or API key. It includes aggregates from three public atlases, a five-gene marker panel, a binned UMAP, group reports, local question routing and 19 literature cards.
 
 ~~~bash
 git clone https://github.com/yizego1-star/NeuroAtlas.git
@@ -16,6 +16,8 @@ python3 server.py
 ~~~
 
 Open [127.0.0.1:8770](http://127.0.0.1:8770). On the [Lu et al. human DRG data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245310), select L26 and compare raw co-detection (129 of 175 nuclei) with the stricter candidate rule (99 of 175). Inspect L1 for a disagreement with the original annotation. Cluster IDs belong to that run. The same-study reference split does not establish performance on unseen donors.
+
+Open [联合标记](http://127.0.0.1:8770/#screen) to compare single markers with a same-cell combination. In the Xu head-associated cohort, 291 cells have at least one count each of POU4F1 and ISL1. Of these, 202 have a sensory neuron annotation. The same rule misses 220 of the 422 annotated targets. Select CS12 to check one embryo, expand the breakdown by embryo or download the aggregate results as JSON. These comparisons use the original labels and cannot establish predictive performance on new embryos. [Methods and reproduction](workbench.md#联合标记筛选).
 
 ![Public workbench with selectable groups and a cited evidence panel](workbench.png)
 

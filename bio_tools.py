@@ -4,6 +4,7 @@ import re
 import unicodedata
 
 from knowledge import ALIASES, branch_summary, group_summary
+from marker_screen import from_question, marker_report
 from workbench import DRG, GEO, XU, pick, workspace
 
 
@@ -22,6 +23,10 @@ TOOLS = [
          group="Leiden 群编号，如 L1"),
     tool("gene_detection", "在背根神经节中查询基因检出或同一核内共检出。只使用已计算的组合。",
          group="Leiden 群编号或 all", genes="1 到 3 个基因符号，用空格分隔"),
+    tool("marker_screen", "对照原作者标注比较单基因与组合，列出目标、漏检与其他命中，自动比较 1 和 2 个计数。",
+         genes="从 POU4F1 ISL1 NEUROD1 NEUROG1 TUBB3 中选择 1–5 个不同基因，用空格分隔",
+         cohort="head 头部感觉类、tg 三叉神经节、drg 背根四亚型、face 颅面 sensory.CNCC 或 placode 神经基板",
+         stage="all 或单个分期。head/tg 用 CS12、CS13-14、CS15-16，drg 用 GW7–10、12、14、15、17、21，颅面用 CS12–14、16、17、20"),
     tool("trajectory", "查询公开背根神经节分析中的拟时序路径、反例和限制。"),
     tool("literature_search", "在随附论文证据卡中检索标记、研究背景、出处和限制。", query="基因或主题"),
 ]
@@ -44,7 +49,7 @@ def result(title, summary, details, accession=None, sources=()):
         url = card.get("url")
         if url and all(link["url"] != url for link in links):
             links.append({"label": card["citation"], "url": url})
-    return dict(title=title, summary=summary, details=details, links=links)
+    return {"title": title, "summary": summary, "details": details, "links": links}
 
 
 def cohort_counts(ws, subset):
@@ -57,8 +62,8 @@ def cohort_counts(ws, subset):
         rows = [r for r, tags in zip(rows, labels) if requested & tags]
     n, tg, drg = [sum(r[k] for r in rows) for k in ("cells", "TG", "DRG")]
     embryos = len({r["embryo"] for r in rows})
-    lines = [f"共 {embryos} 个胚胎、{len(rows)} 份样本、{n:,} 个细胞。作者标为感觉类的有 "
-             f"{tg + drg:,} 个，其中三叉神经节 TG {tg:,} 个，背根神经节 DRG {drg:,} 个。"]
+    lines = [(f"共 {embryos} 个胚胎、{len(rows)} 份样本、{n:,} 个细胞。作者标为感觉类的有 "
+             f"{tg + drg:,} 个，其中三叉神经节 TG {tg:,} 个，背根神经节 DRG {drg:,} 个。")]
     for r in sorted(rows, key=lambda row: row["embryo"]):
         lines.append(f"{r['sample']} · {r['embryo']} · {r['stage']} · {r['region']} · "
                      f"{r['cells']:,} 个细胞，TG {r['TG']}，DRG {r['DRG']}。")
@@ -130,6 +135,8 @@ def literature(ws, query):
 def run_tool(name, args, ws=None):
     args = _validate(name, args)
     ws = ws or workspace()
+    if name == "marker_screen":
+        return marker_report(**args)
     if name == "cohort_counts":
         return cohort_counts(ws, args["subset"])
     if name == "drg_overview":
@@ -159,9 +166,13 @@ def local_answer(question, selected=None, ws=None):
     genes = list(dict.fromkeys(ALIASES.get(t, t) for t in tokens if ALIASES.get(t, t) in ws.genes))
     if any(w in q for w in ("文献", "论文", "PAPER", "LITERATURE", "双细胞", "背景污染")):
         return literature(ws, question + " " + " ".join(genes))
+    if not keys and (any(w in q for w in ("标记筛选", "联合标记", "识别感觉", "筛出")) or (
+            (scoped or "三叉" in q or "颅面" in q or "基板" in q or "头部" in q)
+            and any(w in q for w in ("一起出现", "共检出", "共表达", "同检", "识别")))):
+        return from_question(q)
     if scoped or any(t in tokens for t in ("TG", "XU", XU)) or any(w in q for w in ("头部", "胚胎数", "三叉")):
         if genes or any(t in q for t in ("表达", "检出", "UMI")):
-            raise ValueError("Xu 示例仅含作者标签，无法查询该样本的基因表达。可选择 DRG 群查询基因。")
+            raise ValueError("无法查询单份样本的基因表达。请改问“联合标记筛选 CS12 POU4F1 ISL1”，或选择 DRG 群。")
         return cohort_counts(ws, " ".join(scoped) if scoped else "all")
     if any(w in q for w in ("拟时序", "路径", "轨迹", "PSEUDOTIME", "TRAJECTORY")):
         return run_tool("trajectory", {}, ws)

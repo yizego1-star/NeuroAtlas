@@ -15,7 +15,7 @@
       <img src="/icon.svg" width="36" height="36" alt=""> NeuroAtlas
     </a>
     <span class="edition">公开研究台</span>
-    <nav><a href="#cohort">头部队列</a>
+    <nav><a href="#screen">联合标记</a><a href="#cohort">头部队列</a>
       <a href="https://github.com/yizego1-star/NeuroAtlas" rel="noreferrer" target="_blank">GitHub ↗</a>
     </nav>
   </div>
@@ -74,6 +74,18 @@
       </article>
     </section>
   </div>
+  <section class="panel cohort" id="screen">
+    <div class="between">
+      <h2>联合标记筛选</h2><a id="save-screen" download="NeuroAtlas-markers.json" hidden>下载结果 ↓</a>
+    </div>
+    <p>选 1–5 个基因，比较单独检出与同一个细胞或核内同时检出。筛选使用各图谱的原作者标注，与上方地图选群无关。</p>
+    <div class="screen-options">
+      <label>目标组 <select id="screen-cohort"></select></label>
+      <label>阶段 <select id="screen-stage"></select></label>
+      <div id="screen-genes" role="group" aria-label="选择基因"></div>
+    </div>
+    <div id="screen-output" aria-live="polite"></div>
+  </section>
   <section class="panel cohort" id="cohort">
     <div class="between">
       <h2>头部相关样本</h2><a target="_blank" rel="noreferrer" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157329">GSE157329 ↗</a>

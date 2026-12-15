@@ -18,9 +18,9 @@
 
 ## 提交代码
 
-1. Fork 仓库，在自己的分支上完成一个改动。无需团队账号或集群权限。
-2. 在仓库根目录运行离线测试。涉及数据汇总时，再复现一次[公开示例](docs/benchmark.md)。
-3. 提交 Pull Request，关联 Issue，说明改了什么、如何验证、会影响哪些统计分母。
+1. 已接受协作邀请的成员可以直接克隆仓库，用 `git switch -c review-markers` 新建自己的分支。没有写入权限的贡献者可以先 Fork，再克隆自己的副本。
+2. 在仓库根目录运行下方离线测试。涉及数据汇总时，再复现对应的[头部队列](docs/benchmark.md)或[标记筛选](docs/workbench.md#重建标记汇总)。
+3. 提交修改后，运行 `git push -u origin HEAD` 推送当前分支。向本仓库的 `main` 提交 Pull Request，关联 Issue，说明改了什么、如何验证、会影响哪些统计分母。
 
 ```bash
 python3 -m unittest discover -s tests -v

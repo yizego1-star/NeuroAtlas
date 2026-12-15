@@ -71,7 +71,7 @@ class EvidenceTests(unittest.TestCase):
 
     def test_mcp_rejects_unknown_tools_and_arguments(self):
         tools = definitions()
-        self.assertEqual(len(tools), 6)
+        self.assertEqual(len(tools), 7)
         self.assertTrue(all(t["annotations"]["readOnlyHint"] and
                             not t["annotations"]["openWorldHint"] for t in tools))
         session = Session()
@@ -110,6 +110,23 @@ class LocalServerTests(unittest.TestCase):
             self.assertIn("129/175", json.load(res)["summary"])
         with self.client.open(self.url + "/report/L26.md", timeout=4) as res:
             self.assertIn("L26", res.read().decode())
+
+    def test_marker_screen_api(self):
+        def post(arguments, origin=self.url):
+            request = urllib.request.Request(self.url + "/api/screen", json.dumps(arguments).encode(),
+                                             {"Content-Type": "application/json", "Origin": origin})
+            with self.client.open(request, timeout=4) as res:
+                return json.load(res)
+
+        args = {"cohort": "head", "stage": "CS12", "genes": "POU4F1 ISL1"}
+        self.assertEqual(post(args)["details"]["screens"][0]["rules"]["POU4F1 + ISL1"], [32, 95, 21, 14515])
+        with self.assertRaises(urllib.error.HTTPError) as err:
+            post(args, "https://example.org")
+        self.assertEqual(err.exception.code, 403)
+        for invalid in (dict(args, stage="GW10"), dict(args, genes=["ISL1"]), dict(args, path="unused")):
+            with self.assertRaises(urllib.error.HTTPError) as err:
+                post(invalid)
+            self.assertEqual(err.exception.code, 400)
 
     def test_only_allowlisted_views_and_local_origins(self):
         for path in ("/.git/config", "/.local/runs", "/../README.md", "/agent.py", "/api/config", "/report/L99.md"):

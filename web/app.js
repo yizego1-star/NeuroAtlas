@@ -158,6 +158,103 @@ function fillTable() {
   const row = make("tr", "", $("totals"));
   make("td", "合计", row).colSpan = 4; counts(row, totals);
 }
+// The annotation screen covers the full public cohorts, independently of the selected map cluster.
+function renderScreen(report) {
+  const host = $("screen-output"), details = report.details;
+  const joint = details.genes.join(" + "), first = details.screens[0];
+  const [a,n,b] = first.rules[joint];
+  const ratio = (x,y) => y ? percent(x,y) : "—";
+  const lines = report.summary.split("\n");
+  make("h3", joint + " · 每个基因至少 1 个计数", host);
+  const stats = make("dl", "", host);
+  stats.className = "screen-stats";
+  for (const [label,total] of [["筛出后符合目标标注的比例",a+b],["找回的目标占全部目标的比例",n]]) {
+    const box = make("div", "", stats);
+    make("dt", label, box);
+    const value = make("dd", ratio(a,total), box);
+    make("span", count(a) + " / " + count(total), value);
+    const meter = make("progress", "", box);
+    meter.max = total || 1;
+    meter.value = a;
+    meter.setAttribute("aria-label", label);
+  }
+  function table(parent, byUnit) {
+    const area = make("div", "", parent);
+    area.className = "table-wrap";
+    const tab = make("table", "", area);
+    const head = tab.createTHead().insertRow();
+    for (const col of [byUnit ? "阶段 / " + details.unit : "筛选条件","每基因计数","找回目标","漏掉目标","其他标注中命中","筛出后符合标注"]) {
+      make("th", col, head).scope = "col";
+    }
+    const body = tab.createTBody();
+    for (const screen of details.screens) {
+      for (const [name,[x,total,y,other]] of Object.entries(byUnit ? screen.units : screen.rules)) {
+        const row = body.insertRow();
+        if (name === joint) row.className = "joint";
+        for (const v of [name,"≥ " + screen.threshold,count(x) + " / " + count(total),count(total-x),
+          count(y) + " / " + count(other),ratio(x,x+y)]) make("td", v, row);
+      }
+    }
+  }
+  table(host, false);
+  const more = make("details", "", host);
+  make("summary", "按" + details.unit + "查看 · " + Object.keys(first.units).length + " 组", more);
+  table(more, true);
+  const rest = Object.entries(first.other_labels).map(([label,m]) => label + " × " + count(m));
+  if (rest.length) make("p", "门槛为 1 时同时命中的其他标注（最多五类）　" + rest.join("　"), host);
+  for (const line of lines.slice(-2)) make("p", line, host);
+  const links = make("div", "", host);
+  links.className = "screen-links";
+  for (const item of report.links) {
+    const link = make("a", item.label + " ↗", links);
+    link.href = item.url; link.rel = "noreferrer"; link.target = "_blank";
+  }
+}
+function setupScreen({cohorts,genes}) {
+  const target = $("screen-cohort"), period = $("screen-stage"), choices = $("screen-genes");
+  const output = $("screen-output"), save = $("save-screen");
+  let revision = 0;
+  for (const [value,entry] of Object.entries(cohorts)) target.add(new Option(entry.label, value));
+  for (const gene of genes) {
+    const label = make("label", "", choices);
+    const input = make("input", "", label);
+    input.type = "checkbox"; input.value = gene;
+    input.checked = ["POU4F1","ISL1"].includes(gene);
+    label.append(gene);
+  }
+  async function update() {
+    const ticket = ++revision;
+    const selected = [...choices.querySelectorAll(":checked")].map(input => input.value);
+    if (save.hasAttribute("href")) {
+      URL.revokeObjectURL(save.href);
+      save.removeAttribute("href");
+    }
+    save.hidden = true;
+    output.textContent = selected.length ? "正在核对…" : "请至少选择一个基因。";
+    if (!selected.length) return;
+    try {
+      const response = await fetch("/api/screen", {method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({cohort:target.value, stage:period.value, genes:selected.join(" ")})});
+      const report = await response.json();
+      if (ticket !== revision) return;
+      if (!response.ok) throw new Error(report.error || "筛选失败，请检查输入。");
+      output.replaceChildren();
+      renderScreen(report);
+      save.download = ["NeuroAtlas",target.value,period.value,...selected].join("-") + ".json";
+      save.href = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)], {type:"application/json"}));
+      save.hidden = false;
+    } catch (error) {
+      if (ticket === revision) output.textContent = error.message;
+    }
+  }
+  target.onchange = () => {
+    period.replaceChildren(new Option("全部阶段","all"));
+    for (const age of cohorts[target.value].stages) period.add(new Option(age,age));
+    update();
+  };
+  choices.onchange = period.onchange = update;
+  target.onchange();
+}
 async function start() {
   const response = await fetch("/api/view");
   if (!response.ok) throw new Error("请通过终端显示的本机地址访问研究台");
@@ -184,6 +281,7 @@ async function start() {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); }
   };
   fillTable();
+  setupScreen(data.screen);
   choose((data.groups.find(g => g.support.startsWith("组合与参考一致")) || data.groups[0]).id);
   new ResizeObserver(draw).observe(canvas);
 }

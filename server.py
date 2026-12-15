@@ -5,8 +5,9 @@ import json
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from bio_tools import local_answer
+from bio_tools import local_answer, run_tool
 from intake import ROOT
+from marker_screen import options
 from report import group_markdown
 from workbench import Workspace
 
@@ -54,7 +55,7 @@ class Handler(BaseHTTPRequestHandler):
             name, mime = STATIC[self.path]
             return self.send(200, (ROOT / "web" / name).read_bytes(), mime)
         if self.path == "/api/view":
-            return self.send(200, self.server.ws.view())
+            return self.send(200, {**self.server.ws.view(), "screen": options()})
         match = re.fullmatch(r"/report/L(\d{1,5})\.md", self.path)
         if match and match[1] in self.server.ws.groups:
             ws = self.server.ws
@@ -65,13 +66,15 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.trusted() or self.headers.get_content_type() != "application/json":
             return self.send(403, {})
-        if self.path != "/api/ask":
+        if self.path not in ("/api/ask", "/api/screen"):
             return self.send(404, {})
         try:
             size = int(self.headers.get("Content-Length", "0"))
             if not 1 <= size <= 8192 or self.headers.get("Transfer-Encoding"):
                 return self.send(413, {})
             data = json.loads(self.rfile.read(size))
+            if self.path == "/api/screen":
+                return self.send(200, run_tool("marker_screen", data, self.server.ws))
             if (not isinstance(data, dict) or "question" not in data or set(data) - {"question", "group"}
                     or not isinstance(data.get("group", ""), str)):
                 return self.send(400, {"error": "请核对问题和群编号"})
