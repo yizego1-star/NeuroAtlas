@@ -21,6 +21,8 @@ STATIC = {
 
 
 class Handler(BaseHTTPRequestHandler):
+    experiments_enabled = False
+
     def log_message(self, *args):
         pass
 
@@ -55,7 +57,8 @@ class Handler(BaseHTTPRequestHandler):
             name, mime = STATIC[self.path]
             return self.send(200, (ROOT / "web" / name).read_bytes(), mime)
         if self.path == "/api/view":
-            return self.send(200, {**self.server.ws.view(), "screen": options()})
+            return self.send(200, {**self.server.ws.view(), "screen": options(),
+                                   "experiments": self.experiments_enabled})
         match = re.fullmatch(r"/report/L(\d{1,5})\.md", self.path)
         if match and match[1] in self.server.ws.groups:
             ws = self.server.ws
@@ -86,8 +89,16 @@ class Handler(BaseHTTPRequestHandler):
         return self.send(200, result)
 
 
-def create_server(port, workspace):
-    server = ThreadingHTTPServer((HOST, port), Handler)
+def create_server(port, workspace, experiments=False):
+    handler = Handler
+    if experiments:
+        try:
+            from experiment_server import WorkspaceHandler
+        except ModuleNotFoundError as exc:
+            raise ImportError(f"缺少 {exc.name}。请在 Python 3.12 虚拟环境运行 "
+                              "python -m pip install -r requirements.txt，或不加 --experiments 启动公开图谱。") from exc
+        handler = WorkspaceHandler
+    server = ThreadingHTTPServer((HOST, port), handler)
     server.ws = workspace
     return server
 
@@ -96,10 +107,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8770)
     parser.add_argument("--run", help="Use a completed local public run ID or latest")
+    parser.add_argument("--experiments", action="store_true",
+                        help="Enable the local RNA workbench and optional model settings")
     args = parser.parse_args()
+    route = "/bench" if args.experiments else ""
     try:
-        with create_server(args.port, Workspace(args.run)) as httpd:
-            print(f"NeuroAtlas · http://{HOST}:{httpd.server_port} · Ctrl+C 停止", flush=True)
+        with create_server(args.port, Workspace(args.run), args.experiments) as httpd:
+            print(f"NeuroAtlas · http://{HOST}:{httpd.server_port}{route} · Ctrl+C 停止", flush=True)
             httpd.serve_forever()
     except KeyboardInterrupt:
         pass

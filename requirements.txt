@@ -1,4 +1,4 @@
-# Full DRG analysis. The lightweight workbench only uses the standard library.
+# Full DRG analysis and optional RNA workbench. The lightweight workbench only uses the standard library.
 anndata==0.12.19
 h5py==3.16.0
 igraph==1.0.0

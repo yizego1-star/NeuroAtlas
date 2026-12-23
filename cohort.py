@@ -150,7 +150,7 @@ def read_tenx(path):
         gex = np.array([row[2].strip() == GEX for row in features])
         with open_text(files[1]) as handle:
             barcodes = [line.strip() for line in handle]
-        matrix = raw_counts(mmread(files[2]).T)
+        matrix = raw_counts(mmread(files[2], spmatrix=True).T)
     else:
         files = [path]
         with h5py.File(path, "r") as handle:

@@ -48,13 +48,21 @@ def answer(value, bad=False):
 
 
 class Session:
-    def __init__(self, workspace=None):
+    def __init__(self, workspace=None, *, experiment=None):
         self.workspace = workspace
         self.calls = 0
         self.seen = {}
+        self.experiment = experiment
+
+    def validate(self, name, arguments):
+        if self.experiment is not None and isinstance(name, str) and name.startswith("experiment_"):
+            from experiment_tools import validate
+            return validate(name, arguments)
+        from bio_tools import _validate
+        return _validate(name, arguments)
 
     def call(self, name, arguments):
-        from bio_tools import _validate, run_tool
+        from bio_tools import run_tool
 
         self.calls += 1
         if self.calls > LIMIT:
@@ -66,14 +74,21 @@ class Session:
         if not isinstance(purpose, str) or not 2 <= len(purpose.strip()) <= 120:
             return answer("请用简短中文写明本次核查目标 purpose。", True)
         try:
-            args = _validate(name, args)
+            args = self.validate(name, args)
         except ValueError as exc:
             return answer(str(exc), True)
         key = (name, json.dumps(args, sort_keys=True))
         if key in self.seen:
             return answer({"already_available": self.seen[key], "note": "同一计算已完成，请引用原编号。"})
         try:
-            data = run_tool(name, args, self.workspace)
+            if self.experiment is not None and name.startswith("experiment_"):
+                from experiment_tools import ExperimentError
+                try:
+                    data = self.experiment.call(name, args)
+                except ExperimentError as exc:
+                    return answer(str(exc), True)
+            else:
+                data = run_tool(name, args, self.workspace)
         except (ValueError, KeyError, TypeError, StopIteration, OSError, RuntimeError, ImportError):
             return answer("无法核实该工具所需的输入或数据版本。请如实说明缺少证据，不做推测。", True)
         eid = f"E{len(self.seen) + 1}"

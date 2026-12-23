@@ -281,6 +281,7 @@ async function start() {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); }
   };
   fillTable();
+  $("open-bench").hidden = !data.experiments;
   setupScreen(data.screen);
   choose((data.groups.find(g => g.support.startsWith("组合与参考一致")) || data.groups[0]).id);
   new ResizeObserver(draw).observe(canvas);

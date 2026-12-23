@@ -1,7 +1,8 @@
-"""Explicit user-supplied inference endpoints. Credentials are held in memory for one invocation."""
+"""Explicit user-supplied inference endpoints. Credentials live in server memory only."""
 
 import json
 import re
+import threading
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -10,6 +11,7 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 SUFFIX = {"chat": "/chat/completions", "responses": "/responses"}
+LABEL = {"chat": "Chat Completions", "responses": "Responses"}
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
 
 
@@ -61,6 +63,11 @@ class Endpoint:
         else:
             url += SUFFIX[protocol]
         return cls(url, model, protocol, key)
+
+    def status(self):
+        return {"available": True, "provider": "指定 API · " + urlsplit(self.url).hostname,
+                "protocol": self.protocol, "model": self.model, "url": self.url,
+                "revision": self.revision, "reason": ""}
 
     def post(self, payload, timeout):
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
@@ -132,7 +139,7 @@ class Dialogue:
                     self.usage[name] = self.usage.get(name, 0) + count
             if self.responses:
                 if answer.get("status", "completed") != "completed":
-                    raise ResearchError("模型未完成响应，请检查模型的工具支持。")
+                    raise ResearchError("模型未完成响应，已保存已取得的证据。")
                 items = answer["output"]
                 if any(i["type"] not in {"message", "function_call", "reasoning"} for i in items):
                     raise ResearchError("模型返回了范围之外的工具。")
@@ -143,7 +150,7 @@ class Dialogue:
             else:
                 choice = answer["choices"][0]
                 if choice.get("finish_reason") in {"length", "content_filter"}:
-                    raise ResearchError("模型输出被截断，请缩短问题。")
+                    raise ResearchError("模型输出被截断，已保留此前证据。")
                 msg = choice["message"]
                 self.messages.append({"role": "assistant", **{k: msg[k] for k in (
                     "content", "tool_calls", "reasoning_content") if k in msg}})
@@ -159,3 +166,42 @@ class Dialogue:
             return calls, text.strip()
         except (ValueError, TypeError, IndexError, KeyError, AttributeError):
             raise ResearchError("返回格式不符合所选协议，无法核对工具调用。") from None
+
+
+class Settings:
+    def __init__(self):
+        self._endpoint = None
+        self._lock = threading.Lock()
+
+    def status(self):
+        with self._lock:
+            if self._endpoint:
+                return self._endpoint.status()
+            return {"available": False, "provider": "未配置 API", "model": "", "protocol": "chat",
+                    "url": "", "revision": "", "reason": "请先配置支持工具调用的模型 API。"}
+
+    def get(self, revision):
+        with self._lock:
+            if not self._endpoint or revision != self._endpoint.revision:
+                raise ResearchError("API 配置已改变，请刷新工作台。")
+            return self._endpoint
+
+    def set(self, endpoint):
+        with self._lock:
+            self._endpoint = endpoint
+
+
+def test_endpoint(endpoint):
+    probe = {"name": "check_connection", "description": "Check function calling.",
+             "inputSchema": {"type": "object", "properties": {}, "required": [], "additionalProperties": False}}
+    calls, _ = Dialogue(endpoint, "Only call check_connection once.", "Call check_connection now.", [probe]).next(40)
+    if len(calls) == 1 and calls[0][1] == probe["name"]:
+        try:
+            if json.loads(calls[0][2]) == {}:
+                return
+        except ValueError:
+            pass
+    raise ResearchError("接口已响应，但未通过工具调用测试。请选用支持函数调用的模型。")
+
+
+SETTINGS = Settings()

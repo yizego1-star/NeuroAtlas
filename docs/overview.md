@@ -21,6 +21,8 @@ Open [联合标记](http://127.0.0.1:8770/#screen) to compare single markers wit
 
 ![Public workbench with selectable groups and a cited evidence panel](workbench.png)
 
+To analyze a selected RNA count matrix, install the Python 3.12 dependencies below and run `python server.py --experiments`. In the [experiment workbench](http://127.0.0.1:8770/bench), choose **试用模拟数据** and **本机计算**. The two example genes should be detected together in 18 of 36 synthetic cells. Five local analyses, HTML reports and evidence replay work offline. Model use is optional and can send questions, group labels and aggregated results to a configured provider. See the [experiment guide](experiments.md).
+
 For a full CPU rerun, stop the server and use Python 3.12. The first run downloads and verifies about 301 MiB of compressed public data. All outputs stay under `.local/`.
 
 ~~~bash

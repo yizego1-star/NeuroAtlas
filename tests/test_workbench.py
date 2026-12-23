@@ -111,6 +111,19 @@ class LocalServerTests(unittest.TestCase):
         with self.client.open(self.url + "/report/L26.md", timeout=4) as res:
             self.assertIn("L26", res.read().decode())
 
+    def test_experiments_are_opt_in(self):
+        with self.client.open(self.url + "/api/view", timeout=4) as res:
+            self.assertFalse(json.load(res)["experiments"])
+        for path in ("/bench", "/bench.js", "/api/research", "/api/experiments"):
+            with self.assertRaises(urllib.error.HTTPError) as err:
+                self.client.open(self.url + path, timeout=4)
+            self.assertEqual(err.exception.code, 404)
+        request = urllib.request.Request(self.url + "/api/experiments/synthetic", b"{}",
+                                         {"Content-Type": "application/json", "Origin": self.url})
+        with self.assertRaises(urllib.error.HTTPError) as err:
+            self.client.open(request, timeout=4)
+        self.assertEqual(err.exception.code, 404)
+
     def test_marker_screen_api(self):
         def post(arguments, origin=self.url):
             request = urllib.request.Request(self.url + "/api/screen", json.dumps(arguments).encode(),
